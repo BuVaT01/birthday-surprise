@@ -14,9 +14,10 @@
       }
 
       body {
-        background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+        background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffd3a5);
+        overflow: hidden;
+        color: white;
         text-align: center;
-        overflow-x: hidden;
       }
 
       .container {
@@ -29,55 +30,100 @@
       }
 
       h1 {
-        font-size: 2.3rem;
-        color: #ff3b6b;
+        font-size: 2.5rem;
         margin-bottom: 20px;
-        animation: fadeDown 2s;
+        animation: glow 2s infinite alternate;
       }
 
       .typing {
-        font-size: 1.2rem;
         max-width: 700px;
+        font-size: 1.2rem;
         line-height: 1.8;
-        color: #444;
         min-height: 180px;
-        padding: 10px;
+        padding: 15px;
       }
 
       button {
-        margin-top: 20px;
-        padding: 15px 30px;
+        padding: 15px 35px;
         border: none;
         border-radius: 30px;
-        background: #ff3b6b;
-        color: white;
+        background: white;
+        color: #ff3b6b;
         font-size: 18px;
         cursor: pointer;
+        margin-top: 20px;
         transition: 0.3s;
       }
 
       button:hover {
-        transform: scale(1.08);
+        transform: scale(1.1);
+      }
+
+      img {
+        width: 250px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid white;
+        margin-top: 20px;
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+        animation: glowPic 2s infinite alternate;
       }
 
       .gift-message {
         display: none;
-        margin-top: 25px;
         font-size: 1.3rem;
-        color: #ff3b6b;
+        margin-top: 20px;
         animation: fadeIn 2s;
-        padding: 10px;
+        padding: 15px;
+        max-width: 700px;
       }
 
-      .music-btn {
-        display: none;
+      .timer {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+        font-weight: bold;
       }
 
       .heart {
         position: fixed;
         bottom: -20px;
         animation: floatUp 6s linear infinite;
-        opacity: 0.8;
+      }
+
+      .confetti {
+        position: fixed;
+        top: -10px;
+        width: 10px;
+        height: 10px;
+        animation: fall 5s linear infinite;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 10px white;
+        }
+        to {
+          text-shadow: 0 0 30px yellow;
+        }
+      }
+
+      @keyframes glowPic {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
       }
 
       @keyframes floatUp {
@@ -91,34 +137,6 @@
         }
       }
 
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-
-      @keyframes fadeDown {
-        from {
-          opacity: 0;
-          transform: translateY(-50px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .confetti {
-        position: fixed;
-        top: -10px;
-        width: 10px;
-        height: 10px;
-        animation: fall 5s linear infinite;
-      }
-
       @keyframes fall {
         to {
           transform: translateY(110vh) rotate(720deg);
@@ -127,16 +145,14 @@
 
       @media (max-width: 600px) {
         h1 {
-          font-size: 1.8rem;
+          font-size: 2rem;
         }
-
         .typing {
           font-size: 1rem;
         }
-
-        button {
-          font-size: 16px;
-          padding: 12px 24px;
+        img {
+          width: 200px;
+          height: 200px;
         }
       }
     </style>
@@ -145,18 +161,18 @@
     <div class="container">
       <h1>С Днём Рождения, Камила 🎂❤️</h1>
 
+      <div class="timer" id="countdown"></div>
+
+      <img src="Kamila.jpg" alt="Kamila" />
+
       <div class="typing" id="text"></div>
 
       <button onclick="openGift()">Открыть подарок 🎁</button>
 
       <div class="gift-message" id="gift">
-        Ты очень особенная. Пусть твоя жизнь будет наполнена счастьем, любовью и
+        Ты особенная. Пусть твоя жизнь будет наполнена счастьем, любовью и
         самыми красивыми моментами ❤️✨
       </div>
-
-      <button class="music-btn" id="stopBtn" onclick="stopMusic()">
-        ⏸ Остановить музыку
-      </button>
 
       <audio id="music" loop>
         <source src="Happy.mp3" type="audio/mpeg" />
@@ -166,9 +182,8 @@
     <script>
       const message = `Сегодня особенный день, потому что именно сегодня родилась ты.
 Ты словно свет, который делает этот мир ярче.
-Желаю тебе бесконечного счастья, искренней любви,
-исполнения всех желаний и самых красивых моментов в жизни.
-Пусть твоя улыбка всегда остаётся такой же прекрасной 🌹`;
+Желаю тебе счастья, любви, исполнения всех желаний
+и самых красивых моментов в жизни 🌹`;
 
       let i = 0;
 
@@ -176,25 +191,15 @@
         if (i < message.length) {
           document.getElementById("text").innerHTML += message.charAt(i);
           i++;
-          setTimeout(typeText, 45);
+          setTimeout(typeText, 40);
         }
       }
       typeText();
 
       function openGift() {
         document.getElementById("gift").style.display = "block";
-        document.getElementById("stopBtn").style.display = "inline-block";
-
-        const music = document.getElementById("music");
-        music.play();
-
+        document.getElementById("music").play();
         createConfetti();
-      }
-
-      function stopMusic() {
-        const music = document.getElementById("music");
-        music.pause();
-        music.currentTime = 0;
       }
 
       function createHeart() {
@@ -209,10 +214,11 @@
           heart.remove();
         }, 6000);
       }
+
       setInterval(createHeart, 400);
 
       function createConfetti() {
-        for (let i = 0; i < 40; i++) {
+        for (let i = 0; i < 50; i++) {
           const confetti = document.createElement("div");
           confetti.className = "confetti";
           confetti.style.left = Math.random() * 100 + "vw";
@@ -224,7 +230,21 @@
           }, 5000);
         }
       }
+
+     
+      setInterval(() => {
+        const now = new Date().getTime();
+        const distance = birthday - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+        document.getElementById("countdown").innerHTML =
+          `До дня рождения: ${days}д ${hours}ч ${minutes}м 🎉`;
+      }, 1000);
     </script>
   </body>
 </html>
-```
