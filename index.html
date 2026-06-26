@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Для Камилы ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+        text-align: center;
+        overflow-x: hidden;
+      }
+
+      .container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2.3rem;
+        color: #ff3b6b;
+        margin-bottom: 20px;
+        animation: fadeDown 2s;
+      }
+
+      .typing {
+        font-size: 1.2rem;
+        max-width: 700px;
+        line-height: 1.8;
+        color: #444;
+        min-height: 180px;
+        padding: 10px;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 30px;
+        background: #ff3b6b;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.08);
+      }
+
+      .gift-message {
+        display: none;
+        margin-top: 25px;
+        font-size: 1.3rem;
+        color: #ff3b6b;
+        animation: fadeIn 2s;
+        padding: 10px;
+      }
+
+      .music-btn {
+        display: none;
+      }
+
+      .heart {
+        position: fixed;
+        bottom: -20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-110vh);
+          opacity: 0;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .confetti {
+        position: fixed;
+        top: -10px;
+        width: 10px;
+        height: 10px;
+        animation: fall 5s linear infinite;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+        }
+      }
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        .typing {
+          font-size: 1rem;
+        }
+
+        button {
+          font-size: 16px;
+          padding: 12px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>С Днём Рождения, Камила 🎂❤️</h1>
+
+      <div class="typing" id="text"></div>
+
+      <button onclick="openGift()">Открыть подарок 🎁</button>
+
+      <div class="gift-message" id="gift">
+        Ты очень особенная. Пусть твоя жизнь будет наполнена счастьем, любовью и
+        самыми красивыми моментами ❤️✨
+      </div>
+
+      <button class="music-btn" id="stopBtn" onclick="stopMusic()">
+        ⏸ Остановить музыку
+      </button>
+
+      <audio id="music" loop>
+        <source src="Happy.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <script>
+      const message = `Сегодня особенный день, потому что именно сегодня родилась ты.
+Ты словно свет, который делает этот мир ярче.
+Желаю тебе бесконечного счастья, искренней любви,
+исполнения всех желаний и самых красивых моментов в жизни.
+Пусть твоя улыбка всегда остаётся такой же прекрасной 🌹`;
+
+      let i = 0;
+
+      function typeText() {
+        if (i < message.length) {
+          document.getElementById("text").innerHTML += message.charAt(i);
+          i++;
+          setTimeout(typeText, 45);
+        }
+      }
+      typeText();
+
+      function openGift() {
+        document.getElementById("gift").style.display = "block";
+        document.getElementById("stopBtn").style.display = "inline-block";
+
+        const music = document.getElementById("music");
+        music.play();
+
+        createConfetti();
+      }
+
+      function stopMusic() {
+        const music = document.getElementById("music");
+        music.pause();
+        music.currentTime = 0;
+      }
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+      setInterval(createHeart, 400);
+
+      function createConfetti() {
+        for (let i = 0; i < 40; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.left = Math.random() * 100 + "vw";
+          confetti.style.background = `hsl(${Math.random() * 360},100%,50%)`;
+          document.body.appendChild(confetti);
+
+          setTimeout(() => {
+            confetti.remove();
+          }, 5000);
+        }
+      }
+    </script>
+  </body>
+</html>
+```
